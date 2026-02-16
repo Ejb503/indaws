@@ -1,0 +1,73 @@
+                <div id="table-root"></div>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const { DataTable, FormPanel, HistoryPanel, Toast, api, confirmAction } = AdminApp;
+                Toast.init();
+                const historyPanel = new HistoryPanel();
+
+                const formFields = [
+                    { key: 'property_name', label: 'Property', required: true, placeholder: 'Property name' },
+                    { key: 'title', label: 'Title', required: true, placeholder: 'Brief description of the issue' },
+                    { key: 'description', label: 'Description', type: 'textarea', placeholder: 'Detailed description...' },
+                    { key: 'priority', label: 'Priority', type: 'select', options: ['High', 'Medium', 'Low'], default: 'Medium' },
+                    { key: 'status', label: 'Status', type: 'select', options: ['Open', 'In Progress', 'Resolved', 'Closed'], default: 'Open' },
+                    { key: 'cost', label: 'Cost', type: 'number', placeholder: '0.00' },
+                ];
+
+                const formPanel = new FormPanel({
+                    title: 'Issue',
+                    fields: formFields,
+                    onSubmit: async (data, isEdit, original) => {
+                        try {
+                            if (isEdit) {
+                                await api.put(`/issues/${original.id}`, data);
+                                Toast.show('Issue updated');
+                            } else {
+                                await api.post('/issues', data);
+                                Toast.show('Issue created');
+                            }
+                            table.load();
+                        } catch (e) {
+                            Toast.show(e.message, 'error');
+                        }
+                    }
+                });
+
+                const table = new DataTable('#table-root', {
+                    entity: 'issue',
+                    apiPath: '/issues',
+                    exportPath: '/export/issues',
+                    columns: [
+                        { key: 'property_name', label: 'Property' },
+                        { key: 'title', label: 'Title' },
+                        { key: 'priority', label: 'Priority', type: 'status' },
+                        { key: 'status', label: 'Status', type: 'status' },
+                        { key: 'cost', label: 'Cost', type: 'currency' },
+                        { key: 'created_at', label: 'Created', type: 'date' },
+                    ],
+                    filters: [
+                        { key: 'status', label: 'Status', options: ['Open', 'In Progress', 'Resolved', 'Closed'] },
+                        { key: 'priority', label: 'Priority', options: ['High', 'Medium', 'Low'] },
+                        { key: 'property_name', label: 'Property', asyncOptions: '/properties/names' }
+                    ],
+                    onRowClick: (row) => {
+                        formPanel.open(row);
+                    },
+                    onAction: async (action, row) => {
+                        if (action === 'create') formPanel.open();
+                        if (action === 'edit') formPanel.open(row);
+                        if (action === 'history') historyPanel.open('issues', row.id);
+                        if (action === 'delete') {
+                            const ok = await confirmAction('Delete issue', `Delete "${row.title}"? This action cannot be undone.`);
+                            if (ok) {
+                                try {
+                                    await api.del(`/issues/${row.id}`);
+                                    Toast.show('Issue deleted');
+                                    table.load();
+                                } catch (e) { Toast.show(e.message, 'error'); }
+                            }
+                        }
+                    }
+                });
+            });
+        </script>

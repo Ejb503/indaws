@@ -1,0 +1,8 @@
+# Skills configuration
+# Define skills available to agents
+
+includes:
+  - general_assistance/config.yaml
+  - content_writing/config.yaml
+
+skills: {}

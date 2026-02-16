@@ -1,0 +1,111 @@
+# Proplia Navigation Configuration
+
+header:
+  items:
+    - id: features
+      label: "Funcionalidades"
+      href: "/features/ai-agent"
+      dropdown: true
+      sections:
+        - title: "Plataforma"
+          links:
+            - label: "Agente IA"
+              href: "/features/ai-agent"
+            - label: "Inmuebles"
+              href: "/features/properties"
+            - label: "Inquilinos"
+              href: "/features/tenants"
+            - label: "Contratos LAU"
+              href: "/features/contracts-lau"
+            - label: "Facturación"
+              href: "/features/billing"
+        - title: "Operaciones"
+          links:
+            - label: "Banca y SEPA"
+              href: "/features/banking-sepa"
+            - label: "Informes"
+              href: "/features/reports"
+            - label: "Herramientas MCP"
+              href: "/documentation/tools"
+            - label: "API REST"
+              href: "/documentation/api-endpoints"
+
+    - id: documentation
+      label: "Docs"
+      href: "/documentation"
+      dropdown: true
+      sections:
+        - title: "Empezar"
+          links:
+            - label: "Primeros pasos"
+              href: "/documentation/getting-started"
+            - label: "Instalación"
+              href: "/documentation/installation"
+        - title: "Referencia"
+          links:
+            - label: "Herramientas MCP"
+              href: "/documentation/tools"
+            - label: "Autenticación API"
+              href: "/documentation/api-auth"
+            - label: "Endpoints REST"
+              href: "/documentation/api-endpoints"
+      view_all:
+        label: "Ver toda la documentación"
+        href: "/documentation"
+
+    - id: demo
+      label: "Demo"
+      href: "/demo"
+
+    - id: blog
+      label: "Blog"
+      href: "/blog"
+      dropdown: true
+      sections:
+        - title: "Categorías"
+          links:
+            - label: "Todos los artículos"
+              href: "/blog"
+            - label: "Guías"
+              href: "/blog?category=guide"
+            - label: "Artículos"
+              href: "/blog?category=article"
+
+footer:
+  legal:
+    - path: "/legal/privacidad"
+      label: "Política de Privacidad"
+    - path: "/legal/terminos"
+      label: "Términos de Servicio"
+    - path: "/legal/cookies"
+      label: "Política de Cookies"
+  resources:
+    - path: "/documentation"
+      label: "Documentación"
+    - path: "/blog"
+      label: "Blog"
+    - path: "/documentation/getting-started"
+      label: "Primeros pasos"
+
+social:
+  - href: "https://twitter.com/proplia_io"
+    type: "twitter"
+    label: "Twitter"
+
+docs_sidebar:
+  - title: "Empezar"
+    links:
+      - label: "Documentación"
+        href: "/documentation"
+      - label: "Primeros pasos"
+        href: "/documentation/getting-started"
+      - label: "Instalación"
+        href: "/documentation/installation"
+  - title: "Referencia técnica"
+    links:
+      - label: "Herramientas MCP"
+        href: "/documentation/tools"
+      - label: "Autenticación"
+        href: "/documentation/api-auth"
+      - label: "Endpoints REST"
+        href: "/documentation/api-endpoints"

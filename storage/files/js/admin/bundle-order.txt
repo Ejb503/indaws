@@ -1,0 +1,41 @@
+# Bundle manifest — defines concatenation order for admin-bundle.js
+# Single source of truth. BundleAdminJsJob reads this and concatenates.
+#
+# Foundation (must be first, in this order)
+core.js
+routes.js
+utils.js
+panels.js
+# UI components (order-independent after foundation)
+datatable-actions.js
+datatable-filters.js
+datatable-filters-async.js
+datatable.js
+formpanel.js
+historypanel.js
+entity-configs.js
+page-init.js
+detailpanel.js
+detail-shared.js
+detail-billing.js
+detail-tenant.js
+detail-owner.js
+detail-deposit.js
+detail-issue.js
+detail-sepa-batch.js
+detail-lead.js
+pages-dashboard.js
+pages-financial.js
+pages-audit.js
+gallery.js
+property-detail.js
+property-summary.js
+property-tabs.js
+property-photos.js
+property-web.js
+contract-detail.js
+contract-summary.js
+contract-revision.js
+contract-discounts.js
+contract-tabs.js
+sepa-batch-builder.js

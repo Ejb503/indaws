@@ -1,0 +1,21 @@
+/* ============================================
+   Proplia Admin Dashboard — Entry Point
+   Modular CSS with cascade layers
+   ============================================ */
+
+/* Layer order: higher layers override lower layers
+   regardless of selector specificity or source order */
+@layer tokens, reset, base, components, utilities, responsive;
+
+@import url('admin/tokens.css');      /* @layer tokens: design tokens */
+@import url('admin/base.css');        /* @layer reset + base + utilities */
+@import url('admin/sidebar.css');     /* @layer components: sidebar nav */
+@import url('admin/controls.css');    /* @layer components: buttons, badges */
+@import url('admin/tables.css');      /* @layer components: data tables */
+@import url('admin/panels.css');      /* @layer components: side panels */
+@import url('admin/dashboard.css');   /* @layer components: KPI cards */
+@import url('admin/gallery.css');     /* @layer components: image gallery */
+@import url('admin/feedback.css');    /* @layer components: notifications */
+@import url('admin/detail-page.css'); /* @layer components: detail views */
+@import url('admin/split-layout.css');/* @layer components: split layouts */
+@import url('admin/responsive.css');  /* @layer responsive: media queries */

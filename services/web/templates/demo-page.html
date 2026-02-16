@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proplia Demo - {{demo.title}}</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <script>window.ADMIN_API_BASE = '/admin/api';</script>
+</head>
+<body>
+<div style="background: linear-gradient(90deg, #2B4C7E, #1F3A63); color: white; text-align: center; padding: 8px 16px; font-size: 13px; font-family: 'Inter', system-ui, sans-serif;">
+    Demo mode — Data shown is fictional and resets every hour
+</div>
+    <div class="admin-layout">
+        {{> demo-sidebar}}
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>{{demo.title}}</h1>
+                <a href="/" style="margin-left:auto; padding:6px 16px; border:1px solid var(--border-color,#e2e8f0); border-radius:6px; background:transparent; color:var(--text-secondary,#718096); text-decoration:none; font-size:13px;">
+    ← Back to site
+</a>
+            </div>
+            {{#if (eq demo.slug "")}}{{> demo-content-panel}}{{/if}}
+            {{#if (eq demo.slug "properties")}}{{> demo-content-properties}}{{/if}}
+            {{#if (eq demo.slug "contracts")}}{{> demo-content-contracts}}{{/if}}
+            {{#if (eq demo.slug "invoices")}}{{> demo-content-billing}}{{/if}}
+            {{#if (eq demo.slug "tenants")}}{{> demo-content-tenants}}{{/if}}
+            {{#if (eq demo.slug "owners")}}{{> demo-content-owners}}{{/if}}
+            {{#if (eq demo.slug "deposits")}}{{> demo-content-deposits}}{{/if}}
+            {{#if (eq demo.slug "sepa-batches")}}{{> demo-content-sepa-batches}}{{/if}}
+            {{#if (eq demo.slug "issues")}}{{> demo-content-issues}}{{/if}}
+            {{#if (eq demo.slug "overdue")}}{{> demo-content-overdue}}{{/if}}
+            {{#if (eq demo.slug "financial")}}{{> demo-content-financial}}{{/if}}
+            {{#if (eq demo.slug "audit")}}{{> demo-content-audit}}{{/if}}
+            {{#if (eq demo.slug "insurance")}}{{> demo-content-insurance}}{{/if}}
+            {{#if (eq demo.slug "leads")}}{{> demo-content-leads}}{{/if}}
+            {{#if (eq demo.slug "contacts")}}{{> demo-content-contacts}}{{/if}}
+        </main>
+    </div>
+    <footer style="text-align:center; padding:16px 0; color:#a0aec0; font-size:13px;">
+        powered by <a href="/" style="color:#a0aec0; text-decoration:underline;">Proplia</a> — <a href="https://systemprompt.io" target="_blank" rel="noopener" style="color:#a0aec0; text-decoration:underline;">systemprompt.io</a>
+    </footer>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
